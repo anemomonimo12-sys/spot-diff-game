@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="eye eye-a"></span><span class="eye eye-b"></span></div>
+      <div>
+        <h1 id="game-title">Double Take</h1>
+        <p id="game-subtitle">spot the difference</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="pill pill-remain" id="pill-remain" title="Differences still hiding">
+        <span class="pill-label">still hiding</span>
+        <span class="pill-value" id="remain-count">5</span>
+      </div>
+      <div class="pill" id="pill-found">
+        <span class="pill-label">found</span>
+        <span class="pill-value" id="found-count">0 / 5</span>
+      </div>
+      <div class="pill" id="pill-score">
+        <span class="pill-label">score</span>
+        <span class="pill-value" id="score-count">0</span>
+      </div>
+      <div class="pill" id="pill-streak">
+        <span class="pill-label">streak</span>
+        <span class="pill-value" id="streak-count">×1</span>
+      </div>
+      <div class="pill pill-time" id="pill-time">
+        <span class="pill-label">time</span>
+        <span class="pill-value" id="time-count">2:00</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="timebar-wrap" aria-hidden="true"><div id="timebar"></div></div>
+
+  <section id="level-strip">
+    <div id="level-info">
+      <span id="level-kicker">Scene 1 of 6 · Gentle</span>
+      <h2 id="level-name">Harbor Morning</h2>
+      <p id="level-blurb">Two pictures, almost twins. Click every spot where they disagree.</p>
+    </div>
+    <nav id="level-dots" aria-label="Choose a scene"></nav>
+    <div id="controls">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">3</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <main id="panels">
+    <figure class="panel-frame" id="frame-left">
+      <figcaption><span class="panel-tag tag-original">Original</span><span class="panel-note">click either picture</span></figcaption>
+      <canvas id="panel-left" width="560" height="420" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-frame" id="frame-right">
+      <figcaption><span class="panel-tag tag-twin">The Twin</span><span class="panel-note">something changed…</span></figcaption>
+      <canvas id="panel-right" width="560" height="420" aria-label="Twin picture with hidden differences. Click a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Sharp eyes!</h2>
+        <div id="overlay-stars" aria-hidden="true">★★★</div>
+        <p id="overlay-text">You found every difference.</p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-buttons">
+          <button id="btn-overlay-main" type="button">Next scene</button>
+          <button id="btn-overlay-again" type="button">Replay scene</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <p id="message" role="status" aria-live="polite">Find all 5 differences before the clock runs out. A wrong click costs 5 seconds.</p>
+    <p id="keys">Mouse: click a difference · Arrows + Enter: keyboard cursor · H hint · P pause · R restart · 1–6 scene · M mute</p>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
